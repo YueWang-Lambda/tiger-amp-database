@@ -1,0 +1,67 @@
+database	reason	candidate_atoms
+DBAASP v4	activity_endpoint_outside_scope	5529
+DBAASP v4	endpoint_or_response_not_resolved	4409
+DBAASP v4	host_endpoint_outside_scope	56
+DBAASP v4	invalid_interval	80
+DBAASP v4	missing_or_unsupported_concentration_unit	13115
+DBAASP v4	multiple_host_systems	86
+DBAASP v4	nonpositive_concentration_or_negative_response	2
+DBAASP v4	pooled_target_or_group_summary	6
+DBAASP v4	population_or_fractional_MIC_endpoint_unresolved	3299
+DBAASP v4	prediction_combination_or_group_summary	13
+DBAASP v4	target_or_host_unresolved	5009
+DBAASP v4	unresolved_or_multiple_erythrocyte_species	27
+DBAASP v4	unresolved_response_semantics	107
+DBAASP v4	unresolved_value_expression	236
+DBAASP v4	viral_or_antiviral_context	3632
+DRAMP 5.0	activity_endpoint_outside_scope	748
+DRAMP 5.0	host_endpoint_outside_scope	2
+DRAMP 5.0	invalid_interval	21
+DRAMP 5.0	multiple_host_systems	234
+DRAMP 5.0	no_explicit_concentration_expression	943
+DRAMP 5.0	no_parseable_quantitative_endpoint_or_dose_response	15719
+DRAMP 5.0	nonpositive_concentration_or_negative_response	8
+DRAMP 5.0	percentage_without_unambiguous_test_dose	906
+DRAMP 5.0	pooled_target_or_group_summary	3
+DRAMP 5.0	population_or_fractional_MIC_endpoint_unresolved	87
+DRAMP 5.0	prediction_combination_or_group_summary	267
+DRAMP 5.0	target_or_host_unresolved	4303
+DRAMP 5.0	unresolved_or_multiple_erythrocyte_species	112
+DRAMP 5.0	unresolved_shared_endpoint_values	1
+DRAMP 5.0	unresolved_value_list_or_unit_placement	134
+DRAMP 5.0	unsupported_unit	2
+DRAMP 5.0	viral_or_antiviral_context	500
+DRAMP 5.0	viral_target_outside_scope	3189
+TIGER complete archive	activity_endpoint_outside_scope	3895
+TIGER complete archive	conflicting_operators	432
+TIGER complete archive	endpoint_or_response_not_resolved	4903
+TIGER complete archive	host_endpoint_outside_scope	94
+TIGER complete archive	invalid_interval	216
+TIGER complete archive	missing_explicit_test_concentration	1027
+TIGER complete archive	missing_or_unsupported_concentration_unit	23236
+TIGER complete archive	multiple_host_systems	330
+TIGER complete archive	no_explicit_concentration_expression	652
+TIGER complete archive	nonpositive_concentration_or_negative_response	146
+TIGER complete archive	pooled_target_or_group_summary	4608
+TIGER complete archive	population_or_fractional_MIC_endpoint_unresolved	2904
+TIGER complete archive	prediction_combination_or_group_summary	7261
+TIGER complete archive	target_or_host_unresolved	21590
+TIGER complete archive	unresolved_or_multiple_erythrocyte_species	1423
+TIGER complete archive	unresolved_response_semantics	435
+TIGER complete archive	unresolved_value_expression	37508
+TIGER complete archive	unsupported_operator	151
+TIGER complete archive	viral_or_antiviral_context	1289
+dbAMP 3.0	activity_endpoint_outside_scope	4096
+dbAMP 3.0	host_endpoint_outside_scope	4
+dbAMP 3.0	invalid_interval	42
+dbAMP 3.0	multiple_host_systems	3
+dbAMP 3.0	no_explicit_concentration_expression	1028
+dbAMP 3.0	no_parseable_quantitative_endpoint_or_dose_response	3221
+dbAMP 3.0	nonpositive_concentration_or_negative_response	2
+dbAMP 3.0	percentage_without_unambiguous_test_dose	3
+dbAMP 3.0	pooled_target_or_group_summary	4
+dbAMP 3.0	population_or_fractional_MIC_endpoint_unresolved	1133
+dbAMP 3.0	prediction_combination_or_group_summary	10
+dbAMP 3.0	target_or_host_unresolved	2709
+dbAMP 3.0	viral_or_antiviral_context	95
+dbAMP 3.0	viral_target_outside_scope	2330

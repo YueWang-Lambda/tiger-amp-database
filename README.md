@@ -30,7 +30,7 @@ Antimicrobial peptide discovery requires both activity against microorganisms an
 
 ## Current collection
 
-**Source-data release: 25 October 2026. Public-data package: 3 November 2026. Comparison audit revision: 6 November 2026; sequence and pairing snapshot: 4 November 2026.**
+**Source-data release: 25 October 2026. Public-data package: 3 November 2026. Comparison audit revision: 17 November 2026; sequence and pairing snapshot: 4 November 2026.**
 
 | Collection or evidence layer | Count |
 | --- | ---: |
@@ -46,7 +46,7 @@ Antimicrobial peptide discovery requires both activity against microorganisms an
 
 Entity counts use literature-specific identifiers: the same sequence reported under different entity IDs remains separately traceable. Recorded sequence fields retain source notation, including modified and unresolved residues.
 
-The original long-table counts preserve source observations before endpoint, target, unit, value and aggregation rules. Ordinary MIC labels occur on 262,477 measurement rows. The [audited comparison](https://yuewang-lambda.github.io/tiger-amp-database/statistics/#source-record-coverage) separately presents original source rows, entry-level annotation coverage and shared-rule concentration signatures, together with source-literature coverage.
+The original long-table counts preserve source observations before endpoint, target, unit, value and aggregation rules. Ordinary MIC labels occur on 262,477 measurement rows. The [audited comparison](https://yuewang-lambda.github.io/tiger-amp-database/statistics/#source-record-coverage) separately presents original source rows, entry-level annotation coverage and sequence-level quantitative evidence, together with source-literature coverage.
 
 Activity relationships comprise **136,237 bacterial** and **6,028 fungal** strain relationships. The connected activity–toxicity layer covers **3,023 core entities**; each link joins a peptide, a microbial strain and a host cell line or erythrocyte source. These links support selectivity analyses with explicitly chosen endpoints, compatible units and assay context. See the [counting definitions](https://yuewang-lambda.github.io/tiger-amp-database/help/#experimental-relations).
 
@@ -103,3 +103,7 @@ When using TIGER, identify **TIGER AMP Database (Therapeutic-Index-Guided Explor
 This repository contains the public website source. GitHub Pages serves the site, while search, filtering and result exports run in the browser. Fixed-version public data and checksums support reproducible builds.
 
 For local builds, deployment, updates and recovery, see the [maintenance guide](docs/MAINTENANCE.md).
+
+### Sequence-level quantitative evidence
+
+The 17 November reconstruction applies one sequence-level counting rule to original TIGER records, DBAASP assay arrays and DRAMP/dbAMP numerical text. It reports MIC/half-maximal concentration endpoints and an expanded set of dose-linked results, with four-database ranks, host-cell classes, sequence coverage and parsing exclusions. [Explore the results](https://yuewang-lambda.github.io/tiger-amp-database/statistics/#shared-rule-concentrations).

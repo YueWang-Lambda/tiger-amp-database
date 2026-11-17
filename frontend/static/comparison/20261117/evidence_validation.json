@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "policy_version": "TIGER-EVIDENCE-2.0.0",
+  "checks": [
+    "Frozen native rosters",
+    "Source atoms reconcile to all signature support counts",
+    "Metric 1 is a subset of metric 2",
+    "TIGER core signatures are a subset of archive signatures",
+    "Numerical domains, intervals and units",
+    "Sequence membership and mapping coverage",
+    "Four-database ranks and ties",
+    "Host-class totals use all supporting atoms",
+    "Source and code checksum manifest"
+  ],
+  "regression_cases": 40,
+  "signature_rows_including_nested_metrics_and_core": 973702,
+  "stratified_review_sample": 155,
+  "host_class_conflicts": 0,
+  "no_new_independent_experiment_total_claimed": true,
+  "scientific_release_unchanged": true
+}

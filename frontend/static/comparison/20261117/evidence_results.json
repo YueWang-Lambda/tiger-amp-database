@@ -1,0 +1,230 @@
+{
+  "version": "TIGER-EVIDENCE-2.0.0",
+  "audit_date": "2026-11-17",
+  "rows": [
+    {
+      "database": "TIGER complete archive",
+      "key": "TIGER",
+      "native_entries": 50992,
+      "sequence_mappable_entities": 32861,
+      "canonical_sequences": 21873,
+      "accepted_result_atoms": 270213,
+      "excluded_candidate_atoms": 112100,
+      "metric1_activity": 119353,
+      "metric1_activity_native_results": 208945,
+      "metric1_activity_supported_entries": 21993,
+      "metric1_toxicity": 6796,
+      "metric1_toxicity_native_results": 11256,
+      "metric1_toxicity_supported_entries": 3925,
+      "metric1_host_classes": {
+        "tumor": 2709,
+        "erythrocyte": 2361,
+        "non_tumor": 1159,
+        "unclassified": 567
+      },
+      "metric1_result_forms": {
+        "concentration_endpoint": 126149
+      },
+      "metric2_activity": 141469,
+      "metric2_activity_native_results": 238791,
+      "metric2_activity_supported_entries": 22654,
+      "metric2_toxicity": 10373,
+      "metric2_toxicity_native_results": 17379,
+      "metric2_toxicity_supported_entries": 6493,
+      "metric2_host_classes": {
+        "tumor": 2992,
+        "non_tumor": 1455,
+        "erythrocyte": 5294,
+        "unclassified": 632
+      },
+      "metric2_result_forms": {
+        "concentration_endpoint": 148978,
+        "dose_response_pair": 2864
+      },
+      "metric1_activity_rank": 1,
+      "metric1_toxicity_rank": 1,
+      "metric2_activity_rank": 1,
+      "metric2_toxicity_rank": 2
+    },
+    {
+      "database": "TIGER core subset",
+      "key": "TIGER_core",
+      "native_entries": 37800,
+      "sequence_mappable_entities": 23959,
+      "canonical_sequences": 15788,
+      "accepted_result_atoms": 254321,
+      "excluded_candidate_atoms": 90934,
+      "metric1_activity": 114273,
+      "metric1_activity_native_results": 198419,
+      "metric1_activity_supported_entries": 20501,
+      "metric1_toxicity": 5885,
+      "metric1_toxicity_native_results": 9803,
+      "metric1_toxicity_supported_entries": 3484,
+      "metric1_host_classes": {
+        "tumor": 2164,
+        "erythrocyte": 2236,
+        "non_tumor": 951,
+        "unclassified": 534
+      },
+      "metric1_result_forms": {
+        "concentration_endpoint": 120158
+      },
+      "metric2_activity": 134339,
+      "metric2_activity_native_results": 225855,
+      "metric2_activity_supported_entries": 21001,
+      "metric2_toxicity": 9030,
+      "metric2_toxicity_native_results": 15295,
+      "metric2_toxicity_supported_entries": 5739,
+      "metric2_host_classes": {
+        "tumor": 2397,
+        "non_tumor": 1157,
+        "erythrocyte": 4891,
+        "unclassified": 585
+      },
+      "metric2_result_forms": {
+        "concentration_endpoint": 141815,
+        "dose_response_pair": 1554
+      }
+    },
+    {
+      "database": "DRAMP 5.0",
+      "key": "DRAMP",
+      "native_entries": 32296,
+      "sequence_mappable_entities": 28833,
+      "canonical_sequences": 25274,
+      "accepted_result_atoms": 25570,
+      "excluded_candidate_atoms": 27179,
+      "metric1_activity": 13710,
+      "metric1_activity_native_results": 15399,
+      "metric1_activity_supported_entries": 2486,
+      "metric1_toxicity": 3151,
+      "metric1_toxicity_native_results": 5298,
+      "metric1_toxicity_supported_entries": 1523,
+      "metric1_host_classes": {
+        "non_tumor": 399,
+        "erythrocyte": 451,
+        "tumor": 2092,
+        "unclassified": 209
+      },
+      "metric1_result_forms": {
+        "concentration_endpoint": 16861
+      },
+      "metric2_activity": 14317,
+      "metric2_activity_native_results": 16104,
+      "metric2_activity_supported_entries": 2534,
+      "metric2_toxicity": 6083,
+      "metric2_toxicity_native_results": 9389,
+      "metric2_toxicity_supported_entries": 2736,
+      "metric2_host_classes": {
+        "non_tumor": 560,
+        "erythrocyte": 2329,
+        "tumor": 2910,
+        "unclassified": 284
+      },
+      "metric2_result_forms": {
+        "concentration_endpoint": 18147,
+        "dose_response_pair": 2253
+      },
+      "metric1_activity_rank": 4,
+      "metric1_toxicity_rank": 3,
+      "metric2_activity_rank": 4,
+      "metric2_toxicity_rank": 3
+    },
+    {
+      "database": "DBAASP v4",
+      "key": "DBAASP",
+      "native_entries": 25542,
+      "sequence_mappable_entities": 19785,
+      "canonical_sequences": 17317,
+      "accepted_result_atoms": 185424,
+      "excluded_candidate_atoms": 35606,
+      "metric1_activity": 103636,
+      "metric1_activity_native_results": 138555,
+      "metric1_activity_supported_entries": 15647,
+      "metric1_toxicity": 4911,
+      "metric1_toxicity_native_results": 6947,
+      "metric1_toxicity_supported_entries": 1733,
+      "metric1_host_classes": {
+        "tumor": 3634,
+        "non_tumor": 863,
+        "unclassified": 414
+      },
+      "metric1_result_forms": {
+        "concentration_endpoint": 108547
+      },
+      "metric2_activity": 117202,
+      "metric2_activity_native_results": 154016,
+      "metric2_activity_supported_entries": 16255,
+      "metric2_toxicity": 22733,
+      "metric2_toxicity_native_results": 29430,
+      "metric2_toxicity_supported_entries": 10693,
+      "metric2_host_classes": {
+        "tumor": 6475,
+        "erythrocyte": 12086,
+        "non_tumor": 2871,
+        "unclassified": 1301
+      },
+      "metric2_result_forms": {
+        "concentration_endpoint": 122325,
+        "dose_response_pair": 17610
+      },
+      "metric1_activity_rank": 2,
+      "metric1_toxicity_rank": 2,
+      "metric2_activity_rank": 2,
+      "metric2_toxicity_rank": 1
+    },
+    {
+      "database": "dbAMP 3.0",
+      "key": "dbAMP",
+      "native_entries": 35600,
+      "sequence_mappable_entities": 32998,
+      "canonical_sequences": 32871,
+      "excluded_candidate_atoms": 14680,
+      "accepted_result_atoms": 86746,
+      "metric1_activity": 66120,
+      "metric1_activity_native_results": 72490,
+      "metric1_activity_supported_entries": 10500,
+      "metric1_toxicity": 1942,
+      "metric1_toxicity_native_results": 2310,
+      "metric1_toxicity_supported_entries": 769,
+      "metric1_host_classes": {
+        "tumor": 1849,
+        "unclassified": 42,
+        "non_tumor": 36,
+        "erythrocyte": 15
+      },
+      "metric1_result_forms": {
+        "concentration_endpoint": 68062
+      },
+      "metric2_activity": 74697,
+      "metric2_activity_native_results": 81496,
+      "metric2_activity_supported_entries": 10951,
+      "metric2_toxicity": 3682,
+      "metric2_toxicity_native_results": 4156,
+      "metric2_toxicity_supported_entries": 1662,
+      "metric2_host_classes": {
+        "tumor": 3562,
+        "unclassified": 66,
+        "non_tumor": 36,
+        "erythrocyte": 18
+      },
+      "metric2_result_forms": {
+        "concentration_endpoint": 76650,
+        "dose_response_pair": 1729
+      },
+      "metric1_activity_rank": 3,
+      "metric1_toxicity_rank": 4,
+      "metric2_activity_rank": 3,
+      "metric2_toxicity_rank": 4
+    }
+  ],
+  "counting_unit": "Distinct canonical-letter-sequence-level numeric evidence signatures; not independent experiments or unique chemical structures",
+  "metric1": "MIC and explicit HC50/IC50/CC50 concentration endpoints, including unambiguous erythrocyte HD50/LC50 equivalents",
+  "metric2": "Dose-linked quantitative antimicrobial and host-response evidence, including metric1, other supported concentration endpoints and explicit dose/percent-response pairs",
+  "host_class_note": "Tumor-derived and non-tumor cell systems are reported separately; non-tumor does not mean untransformed or clinically normal.",
+  "unresolved_half_effect_direction": "Percent effect / concentration pairs without an explicit concentration endpoint are included only in metric2.",
+  "sequence_rule": "Exclude missing markers; whitespace removal; uppercase; 20 canonical residue letters; length >=2, no upper cutoff; modifications/stereochemistry collapse at sequence level.",
+  "numeric_rule": "Preserve point values, bounds, approximations and measured intervals; means contribute their center once and retain dispersion; no interval midpoint or molecular-weight conversion.",
+  "scope": "Frozen 4 November comparator rosters and current TIGER complete-archive entities; no core whitelist or old shared organism/host panel.",
+  "host_class_resolution": "Use all supporting rows: unclassified plus one definite class resolves to that class; conflicting definite classes remain unclassified."
+}

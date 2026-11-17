@@ -37,9 +37,11 @@ function renderScope(all,key){
  drawIntersections(s.upset);
 }
 async function main(){
- const response=await fetch(base+'static/comparison/20261106/comparison.json');if(!response.ok)throw Error('Comparison file unavailable');const data=await response.json();
+ const response=await fetch(base+'static/comparison/20261117/comparison.json');if(!response.ok)throw Error('Comparison file unavailable');const data=await response.json();
  document.querySelector('#source-record-counts tbody').innerHTML=data.source_records.map(r=>`<tr><th scope="row">${esc(r.database)}</th>${cell(n(r.activity_count)+' '+r.activity_unit)}${cell(n(r.toxicity_count)+' '+r.toxicity_unit)}${cell(r.scope)}</tr>`).join('');
- document.querySelector('#harmonized-signatures tbody').innerHTML=data.harmonized.rows.map(r=>`<tr><th scope="row">${esc(r.database)}</th>${cell(n(r.activity_signatures))}${cell(n(r.toxicity_signatures))}</tr>`).join('');
+ const ranked=(r,k)=>n(r[k])+(r[k+'_rank']?' (#'+r[k+'_rank']+')':'');
+ document.querySelector('#harmonized-signatures tbody').innerHTML=data.harmonized.rows.map(r=>`<tr><th scope="row">${esc(r.database)}</th>${['metric1_activity','metric1_toxicity','metric2_activity','metric2_toxicity'].map(k=>cell(ranked(r,k))).join('')}</tr>`).join('');
+ document.querySelector('#evidence-coverage tbody').innerHTML=data.harmonized.rows.map(r=>`<tr><th scope="row">${esc(r.database)}</th>${cell(n(r.sequence_mappable_entities)+' / '+n(r.native_entries))}${['erythrocyte','non_tumor','tumor','unclassified'].map(k=>cell(n(r.metric2_host_classes[k]||0))).join('')}</tr>`).join('');
  document.getElementById('harmonized-definition').textContent=data.harmonized.definition+' '+data.harmonized.interpretation;
  document.getElementById('harmonized-selection').textContent=data.harmonized.selection;
  document.getElementById('harmonized-revision').textContent=data.harmonized.rule_version+': '+data.harmonized.revision;

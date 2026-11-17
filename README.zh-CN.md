@@ -83,3 +83,7 @@ TIGER 是通过 AI Agents 对原始研究论文及补充材料开展语义阅读
 - 纠错与反馈：[GitHub Issues](https://github.com/YueWang-Lambda/tiger-amp-database/issues)。数据问题请附肽 ID、来源文献、版本和相关字段或页面。
 
 本仓库保存公开网站源代码。网站由 GitHub Pages 托管，检索、筛选与结果导出在浏览器运行。本地构建、部署、更新及恢复步骤见[维护文档](docs/MAINTENANCE.md)。
+
+### 统一口径的定量证据比较
+
+11月17日重算采用共同序列层计数，同时报告 MIC／半数效应浓度和包含剂量—百分比反应的扩展证据。Statistics 提供四库排名、宿主类别、序列覆盖和解析排除原因；TIGER核心表作为完整档案的嵌套子集展示。

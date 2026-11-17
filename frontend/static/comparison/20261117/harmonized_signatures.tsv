@@ -1,0 +1,6 @@
+database	native_entries	sequence_mappable_entities	canonical_sequences	metric1_activity	metric1_toxicity	metric2_activity	metric2_toxicity	metric1_activity_rank	metric1_toxicity_rank	metric2_activity_rank	metric2_toxicity_rank
+TIGER complete archive	50992	32861	21873	119353	6796	141469	10373	1	1	1	2
+TIGER core subset	37800	23959	15788	114273	5885	134339	9030				
+DRAMP 5.0	32296	28833	25274	13710	3151	14317	6083	4	3	4	3
+DBAASP v4	25542	19785	17317	103636	4911	117202	22733	2	2	2	1
+dbAMP 3.0	35600	32998	32871	66120	1942	74697	3682	3	4	3	4
