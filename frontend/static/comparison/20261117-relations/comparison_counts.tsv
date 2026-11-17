@@ -1,0 +1,6 @@
+label	records	sequences	record_definition
+TIGER complete archive	50992	21873	Literature-specific entity IDs
+TIGER core subset	37800	15788	Entity IDs in either unit core table
+DRAMP 5.0	32296	25274	Six paper-defined entry categories
+DBAASP v4	25542	17317	Current public collection API entries
+dbAMP 3.0	35600	32871	Current official v3 Excel entries

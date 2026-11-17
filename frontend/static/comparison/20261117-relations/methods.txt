@@ -1,0 +1,31 @@
+Relationship audit revision: 17 November 2026; the underlying comparison collections remain frozen at their recorded 4 November 2026 snapshot. TIGER scientific data release: 25 October 2026.
+
+Count distinct native peptide entity–partner relations. Bacterial targets combine named-strain and species-only identities as separate resolution classes. Host toxicity combines mammalian cell systems (including tumor-derived cells) and erythrocyte sources. Structured assay records and named experimental annotations contribute; negative results are retained. Repeated endpoints, doses and conditions collapse within the same entity and partner.
+
+No numerical-value, concentration-unit, canonical-sequence or core-membership gate. Native entity IDs are retained without cross-entity sequence deduplication. These are partner relations, not independent experiment counts. Broad functional tags and unresolved partners are not expanded into named relations.
+
+TIGER complete-archive relations count 220,190 bacterial-target and 31,454 host-toxicity links. The browser-queryable concentration-based core layer uses additional endpoint, host, target, unit and value rules: 142,265 strain activity relations (136,237 bacterial; 6,028 fungal), 4,530 host relations and 19,888 strain–peptide–host combinations from 3,023 entities.
+
+Case-insensitive exact matching of sequences with at least two standard amino-acid letters; missing-value markers excluded; no upper length cutoff. Whitespace is removed. Chemical variants with the same letter string collapse at this comparison level.
+
+Sequence sets are reconstructed from the frozen native entity rosters. The core and linked scopes use membership IDs from the released TIGER data. All 15 exact intersections are recomputed for each scope.
+
+Co-coverage counts entries with both source-native antimicrobial and host-response information: 19,956 TIGER, 13,348 DBAASP, 3,855 DRAMP and 6,878 dbAMP. These source-native definitions remain separate from common-rule partner relations.
+
+The retained 4 November quantitative pairing audit selects MIC and explicit HC50/IC50/CC50 observations, shared native units and common resolved targets/hosts within one source reference. Sequence–strain–host coverage keys describe that parsed subset only.
+
+Normalized citation identities compared with the current TIGER reference index using DOI/PMID and verified bibliographic metadata. Patent and other source records remain distinct; unresolved identities form a separate review set.
+
+Articles are journal-article citation identities, including reviews, letters and conference papers published in journals; separately identified book/proceedings chapters are excluded.
+
+Published article and preprint versions remain separate identities; patents are counted by publication identifiers, not families.
+
+Database submissions count normalized submission citations, not submitted sequence accessions.
+
+Eight DRAMP citations have conflicting article-title/identifier and database-submission fields; these remain unresolved.
+
+Unresolved citation identity flags from the prior audit remain valid; this partition is not an independent verification of every publication identity.
+
+DRAMP registry IDs are displayed separately and do not contribute to its 4538 reference identities.
+
+The earlier sequence-level numerical-evidence ranking is retained as a historical analysis under review after parser coverage gaps were identified. It is not used for the current partner-relation comparison.

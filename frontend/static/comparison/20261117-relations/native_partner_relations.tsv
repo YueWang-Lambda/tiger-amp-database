@@ -1,0 +1,5 @@
+key	database	native_entries	peptide_bacterial_target_relations	peptide_host_toxicity_relations	named_strain_relations	species_only_relations	mammalian_cell_relations	mammalian_erythrocyte_relations
+TIGER	TIGER AMP Database	50992	220190	31454	184867	35323	15302	16152
+DRAMP	DRAMP 5.0	32296	16144	9671	9679	6465	7179	2492
+DBAASP	DBAASP v4	25542	134282	28400	114245	20037	15395	13005
+dbAMP	dbAMP 3.0	35600	70106	4143	56812	13294	4113	30

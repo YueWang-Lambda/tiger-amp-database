@@ -37,16 +37,15 @@ function renderScope(all,key){
  drawIntersections(s.upset);
 }
 async function main(){
- const response=await fetch(base+'static/comparison/20261117/comparison.json');if(!response.ok)throw Error('Comparison file unavailable');const data=await response.json();
+ const response=await fetch(base+'static/comparison/20261117-relations/comparison.json');if(!response.ok)throw Error('Comparison file unavailable');const data=await response.json();
  document.querySelector('#source-record-counts tbody').innerHTML=data.source_records.map(r=>`<tr><th scope="row">${esc(r.database)}</th>${cell(n(r.activity_count)+' '+r.activity_unit)}${cell(n(r.toxicity_count)+' '+r.toxicity_unit)}${cell(r.scope)}</tr>`).join('');
- const ranked=(r,k)=>n(r[k])+(r[k+'_rank']?' (#'+r[k+'_rank']+')':'');
- document.querySelector('#harmonized-signatures tbody').innerHTML=data.harmonized.rows.map(r=>`<tr><th scope="row">${esc(r.database)}</th>${['metric1_activity','metric1_toxicity','metric2_activity','metric2_toxicity'].map(k=>cell(ranked(r,k))).join('')}</tr>`).join('');
- document.querySelector('#evidence-coverage tbody').innerHTML=data.harmonized.rows.map(r=>`<tr><th scope="row">${esc(r.database)}</th>${cell(n(r.sequence_mappable_entities)+' / '+n(r.native_entries))}${['erythrocyte','non_tumor','tumor','unclassified'].map(k=>cell(n(r.metric2_host_classes[k]||0))).join('')}</tr>`).join('');
- document.getElementById('harmonized-definition').textContent=data.harmonized.definition+' '+data.harmonized.interpretation;
- document.getElementById('harmonized-selection').textContent=data.harmonized.selection;
- document.getElementById('harmonized-revision').textContent=data.harmonized.rule_version+': '+data.harmonized.revision;
+ const rel=data.native_relations;
+ document.querySelector('#native-partner-counts tbody').innerHTML=rel.rows.map(r=>`<tr><th scope="row">${esc(r.database)}</th>${['native_entries','peptide_bacterial_target_relations','peptide_host_toxicity_relations'].map(k=>cell(n(r[k]))).join('')}</tr>`).join('');
+ document.querySelector('#native-partner-components tbody').innerHTML=rel.rows.map(r=>`<tr><th scope="row">${esc(r.database)}</th>${['named_strain_relations','species_only_relations','mammalian_cell_relations','mammalian_erythrocyte_relations'].map(k=>cell(n(r[k]))).join('')}</tr>`).join('');
+ document.getElementById('native-partner-definition').textContent=rel.definition;
+ document.getElementById('native-partner-scope').textContent=rel.scope;
  const refs=data.bibliography;
- document.querySelector('#reference-coverage tbody').innerHTML=refs.rows.map(r=>`<tr><th scope="row">${esc(r.database)}</th>${cell(n(r.source_identities))}${cell(n(r.matched))}${cell(n(r.unmatched))}${cell(n(r.needs_review))}${cell(n(r.articles_preprints)+' articles/preprints; '+n(r.patents)+' patents; '+n(r.other_sources)+' other sources')}</tr>`).join('');
+ document.querySelector('#reference-coverage tbody').innerHTML=refs.rows.map(r=>`<tr><th scope="row">${esc(r.database)}</th>${cell(n(r.source_identities))}${['matched','unmatched','needs_review'].map(k=>cell(r[k]===null?'—':n(r[k]))).join('')}${cell(r.composition)}</tr>`).join('');
  document.getElementById('reference-coverage-note').textContent=`Across the three databases, the unmatched list contains ${n(refs.unmatched_unique_articles_preprints)} distinct articles/preprints and ${n(refs.unmatched_unique_patents)} patent identities. Unmatched means absent from the current TIGER reference index; eligibility for inclusion is assessed separately. Conflicting or unresolved citation identities stay in the review column.`;
  document.getElementById('source-quality-note').textContent=`Source quality review: ${n(data.source_quality.source_safety_rows_with_operator_in_unit)} safety rows contain a comparison operator in the unit field. ${data.source_quality.treatment}`;
  document.querySelector('#comparison-counts tbody').innerHTML=data.collections.map(r=>`<tr><th scope="row">${esc(r.label)}</th>${cell(n(r.records))}${cell(n(r.sequences))}${cell(r.record_definition)}</tr>`).join('');

@@ -37,18 +37,20 @@ Antimicrobial peptide discovery requires both activity against microorganisms an
 | Literature-specific peptide entity records | 50,992 |
 | Entities with a recorded sequence | 40,986 |
 | Core entities across the two unit datasets | 37,800 |
-| Source publication references | 7,610 |
+| Source references: 7,607 articles, 1 preprint, 2 chapters | 7,610 |
+| Complete-archive peptide–bacterial target relations | 220,190 |
+| Complete-archive peptide–host toxicity relations | 31,454 |
 | Original measurement rows linked to archive entities | 346,095 |
 | Original safety rows linked to archive entities | 36,218 |
-| Peptide–strain activity relationships | 142,265 |
-| Peptide–host toxicity relationships | 4,530 |
+| Core peptide–strain activity relationships | 142,265 |
+| Core peptide–host toxicity relationships | 4,530 |
 | Connected peptide × strain × host evidence links | 19,888 |
 
 Entity counts use literature-specific identifiers: the same sequence reported under different entity IDs remains separately traceable. Recorded sequence fields retain source notation, including modified and unresolved residues.
 
-The original long-table counts preserve source observations before endpoint, target, unit, value and aggregation rules. Ordinary MIC labels occur on 262,477 measurement rows. The [audited comparison](https://yuewang-lambda.github.io/tiger-amp-database/statistics/#source-record-coverage) separately presents original source rows, entry-level annotation coverage and sequence-level quantitative evidence, together with source-literature coverage.
+The original long-table counts preserve source observations before endpoint, target, unit, value and aggregation rules. Ordinary MIC labels occur on 262,477 measurement rows. The [audited comparison](https://yuewang-lambda.github.io/tiger-amp-database/statistics/#source-record-coverage) presents common-rule entity–partner relations, exact sequence coverage and audited reference types. Source rows and entry-level annotations are retained as contextual layers.
 
-Activity relationships comprise **136,237 bacterial** and **6,028 fungal** strain relationships. The connected activity–toxicity layer covers **3,023 core entities**; each link joins a peptide, a microbial strain and a host cell line or erythrocyte source. These links support selectivity analyses with explicitly chosen endpoints, compatible units and assay context. See the [counting definitions](https://yuewang-lambda.github.io/tiger-amp-database/help/#experimental-relations).
+Core activity relationships comprise **136,237 bacterial** and **6,028 fungal** strain relationships. The connected activity–toxicity layer covers **3,023 core entities**; each link joins a peptide, a microbial strain and a host cell line or erythrocyte source. These links support selectivity analyses with explicitly chosen endpoints, compatible units and assay context. See the [counting definitions](https://yuewang-lambda.github.io/tiger-amp-database/help/#experimental-relations).
 
 ## From literature to connected evidence
 
@@ -104,6 +106,8 @@ This repository contains the public website source. GitHub Pages serves the site
 
 For local builds, deployment, updates and recovery, see the [maintenance guide](docs/MAINTENANCE.md).
 
-### Sequence-level quantitative evidence
+### Partner coverage across AMP databases
 
-The 17 November reconstruction applies one sequence-level counting rule to original TIGER records, DBAASP assay arrays and DRAMP/dbAMP numerical text. It reports MIC/half-maximal concentration endpoints and an expanded set of dose-linked results, with four-database ranks, host-cell classes, sequence coverage and parsing exclusions. [Explore the results](https://yuewang-lambda.github.io/tiger-amp-database/statistics/#shared-rule-concentrations).
+The 17 November audit counts each native entity once per bacterial target or mammalian host, combining named-strain and species-only bacterial records. TIGER has **220,190 bacterial-target relations** and **31,454 host-toxicity relations** across the complete archive. Repeated doses and conditions collapse within each entity–partner relation. [Compare the four databases](https://yuewang-lambda.github.io/tiger-amp-database/statistics/#native-partner-coverage).
+
+Exact sequence comparison uses standard amino-acid letters, length ≥2, missing-marker exclusion and no upper cutoff. It identifies **21,873** distinct archive sequences and **15,788** core sequences; **5,075 core sequences** are unmatched to the three comparator collections combined. The earlier numerical-evidence ranking is preserved as a historical analysis under review after parser coverage gaps were identified.

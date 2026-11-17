@@ -3,12 +3,12 @@ import json
 from pathlib import Path
 
 root=Path(__file__).resolve().parents[1]
-data=root/'frontend/static/comparison/20261117'
+data=root/'frontend/static/comparison/20261117-relations'
 j=json.loads((data/'comparison.json').read_text())
 assert j['status']=='COMPLETE'
 assert j['snapshot_date']=='2026-11-04'
 assert j['audit_revision_date']=='2026-11-17'
-assert j['version']=='TIGER-COMPARISON-20261117'
+assert j['version']=='TIGER-COMPARISON-20261117-RELATIONS'
 collection_sizes={r['label']:r['sequences'] for r in j['collections']}
 for scope,s in j['scopes'].items():
  assert s['shared']+s['unmatched']==s['total']
@@ -43,48 +43,51 @@ assert sources['DBAASP v4']['activity_count']==197338
 assert sources['DBAASP v4']['toxicity_count']==23692
 assert sources['DRAMP 5.0']['activity_unit'].startswith('entries')
 assert sources['dbAMP 3.0']['toxicity_unit'].startswith('entries')
-assert j['harmonized']['rule_version']=='TIGER-EVIDENCE-2.0.0'
-signatures={r['database']:r for r in j['harmonized']['rows']}
-assert signatures.keys()==sources.keys()
-for name,row in signatures.items():
- assert row['native_entries']==sources[name]['native_entries']
- assert 0<row['sequence_mappable_entities']<=row['native_entries']
- for kind in ('activity','toxicity'):
-  assert 0<row['metric1_'+kind]<=row['metric2_'+kind]
- for metric in ('metric1','metric2'):
-  assert sum(row[metric+'_host_classes'].values())==row[metric+'_toxicity']
-  for kind in ('activity','toxicity'):
-   key=metric+'_'+kind
-   assert row[key]<=row[key+'_native_results']
-   if name!='TIGER core subset':
-    others=[x for n,x in signatures.items() if n!='TIGER core subset']
-    assert row[key+'_rank']==1+sum(x[key]>row[key] for x in others)
-for metric in ('metric1_activity','metric1_toxicity','metric2_activity','metric2_toxicity'):
- assert signatures['TIGER core subset'][metric]<=signatures['TIGER complete archive'][metric]
-refs=j['bibliography'];assert len(refs['rows'])==3
+relations=j['native_relations']['rows']
+assert len(relations)==4
+expected={'TIGER':(50992,220190,31454),'DRAMP':(32296,16144,9671),'DBAASP':(25542,134282,28400),'dbAMP':(35600,70106,4143)}
+for row in relations:
+ assert (row['native_entries'],row['peptide_bacterial_target_relations'],row['peptide_host_toxicity_relations'])==expected[row['key']]
+ assert row['named_strain_relations']+row['species_only_relations']==row['peptide_bacterial_target_relations']
+ assert row['mammalian_cell_relations']+row['mammalian_erythrocyte_relations']==row['peptide_host_toxicity_relations']
+assert 'harmonized' not in j
+assert j['historical_quantitative_analysis']['status']=='UNDER_REVIEW'
+refs=j['bibliography'];assert len(refs['rows'])==4
 for row in refs['rows']:
- assert row['source_identities']==row['matched']+row['unmatched']+row['needs_review']
- assert row['source_identities']==row['articles_preprints']+row['patents']+row['other_sources']
- assert row['unmatched_articles_preprints']<=row['unmatched']
-assert refs['unmatched_unique_articles_preprints']==4862 and refs['unmatched_unique_patents']==541
+ assert row['source_identities']==sum(row['reference_types'].values())
+ if row['database']!='TIGER AMP Database':
+  assert row['source_identities']==row['matched']+row['unmatched']+row['needs_review']
+  assert row['unmatched_articles_preprints']<=row['unmatched']
+ else:assert row['source_identities']==7610 and row['matched'] is None
+assert refs['unmatched_unique_articles_preprints']==4859 and refs['unmatched_unique_patents']==541
+assert next(r for r in refs['rows'] if r['database']=='DRAMP 5.0')['separate_registry_ids']==109
+assert collection_sizes=={'TIGER complete archive':21873,'TIGER core subset':15788,'DRAMP 5.0':25274,'DBAASP v4':17317,'dbAMP 3.0':32871}
+assert j['scopes']['core']['unmatched']==5075
 assert j['source_quality']['source_safety_rows_with_operator_in_unit']==258
 import csv
-for filename,json_rows in [('source_record_counts.tsv',j['source_records']),('source_reference_coverage.tsv',refs['rows'])]:
+for filename,json_rows in [('source_record_counts.tsv',j['source_records']),('comparison_counts.tsv',j['collections'])]:
  with (data/filename).open() as f:rows=list(csv.DictReader(f,delimiter='\t'))
  assert rows==[{k:str(v) for k,v in row.items()} for row in json_rows],filename
-for name in ['Figure_2_comparison','Figure_3_evidence','Figure_S2_measurement_audit','Figure_S3_pair_coverage','TIGER_Native_Evidence_Coverage']:
+with (data/'native_partner_relations.tsv').open() as f:
+ for r,expected_row in zip(csv.DictReader(f,delimiter='\t'),relations):
+  assert all(str(expected_row[k])==v for k,v in r.items())
+with (data/'source_reference_coverage.tsv').open() as f:
+ rows=list(csv.DictReader(f,delimiter='\t'));assert len(rows)==4
+ for r,e in zip(rows,refs['rows']):
+  assert r['database']==e['database'] and int(r['source_identities'])==e['source_identities']
+  assert all(int(r[k])==v for k,v in e['reference_types'].items())
+  assert all(r[k]==(str(e[k]) if e[k] is not None else '') for k in ['matched','unmatched','needs_review'])
+with (data/'sequence_intersections.tsv').open() as f:
+ rows=list(csv.DictReader(f,delimiter='\t'));assert len(rows)==45
+ for row in rows:
+  expected_row=next(r for r in j['scopes'][row['scope']]['upset']['intersections'] if r['membership']==row['membership'])
+  assert int(row['count'])==expected_row['count']
+for name in ['TIGER_Partner_Relations','Figure_2_comparison','Figure_3_evidence','Figure_S2_measurement_audit','Figure_S3_pair_coverage','TIGER_Native_Evidence_Coverage']:
  assert (data/(name+'.pdf')).read_bytes().startswith(b'%PDF')
  assert '<svg' in (data/(name+'.svg')).read_text()
-assert (data/'TIGER_Harmonized_Comparison.pdf').read_bytes().startswith(b'%PDF')
-with (data/'harmonized_signatures.tsv').open() as f:
- for row in csv.DictReader(f,delimiter='\t'):
-  expected=signatures[row['database']]
-  assert all(str(expected.get(k,''))==value for k,value in row.items())
-with (data/'evidence_ranking_and_coverage.tsv').open() as f:
- for row in csv.DictReader(f,delimiter='\t'):
-  expected=signatures[row['database']]
-  assert all(str(expected.get(k,''))==value for k,value in row.items())
-assert json.loads((data/'evidence_validation.json').read_text())['status']=='PASS'
-assert (data/'TIGER_Sequence_Level_Evidence_Comparison.pdf').read_bytes().startswith(b'%PDF')
-assert '<svg' in (data/'TIGER_Sequence_Level_Evidence_Comparison.svg').read_text()
-print('PASS: sequence/pairing identities, source-row scopes, revised signatures, reference reconciliation, matching TSV downloads and figures.')
+assert (data/'TIGER_Relationship_Comparison_Table.pdf').read_bytes().startswith(b'%PDF')
+presentation=json.loads((root/'frontend/presentation.json').read_text())
+assert presentation['archive_relations']==relations[0]
+assert presentation['collection']['activity_relations']==142265
+assert presentation['collection']['toxicity_relations']==4530
+print('PASS: current relations, 45 sequence intersections, reference types, retained core evidence, matching downloads and figures.')
