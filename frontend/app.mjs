@@ -94,7 +94,7 @@ async function collectionPage() {
   const box=document.getElementById('dynamic-page'),p=params(),kind=page==='relations'?(p.kind||'activity'):page;
   if(page==='relations' && !(kind in evidenceKinds))throw new Error('Unknown evidence view');
   const title=kind==='archive'?'Explore every peptide record.':kind==='publications'?'Source publications':evidenceKinds[kind];
-  box.innerHTML=heading('THE LITERATURE COLLECTION',title,kind==='archive'?'Search literature-specific entities, including records outside the core concentration tables.':kind==='publications'?'7,610 source references: 7,607 articles, 1 preprint and 2 book/proceedings chapters.':kind==='paired'?'Follow qualifying core activity and toxicity concentrations for the same peptide, strain and host.':'Explore the core concentration evidence layer: qualifying source observations and resolved relationships.');
+  box.innerHTML=heading('THE LITERATURE COLLECTION',title,kind==='archive'?'Search archived records, including both the original article and its correction.':kind==='publications'?'7,610 archived keys include the correction notice. Linking it to the original article leaves 7,609 keys from 7,576 publications.':kind==='paired'?'Follow qualifying core activity and toxicity concentrations for the same peptide, strain and host.':'Explore the core concentration evidence layer: qualifying source observations and resolved relationships.');
   if(page==='relations')box.insertAdjacentHTML('beforeend',`<nav class="scope-tabs" aria-label="Evidence view">${Object.entries(evidenceKinds).map(([k,v])=>`<a href="${escape(url('relations',{kind:k}))}" ${k===kind?'aria-current="page"':''}>${escape(k==='paired'?'Connected evidence':k==='observations'?'Source measurements':k==='activity'?'Activity':'Toxicity')}</a>`).join('')}</nav>`);
   box.insertAdjacentHTML('beforeend',`<form class="collection-filter" action="${escape(url(page))}" method="get">${page==='relations'?`<input type="hidden" name="kind" value="${escape(kind)}">`:''}${p.relation_id?`<input type="hidden" name="relation_id" value="${escape(p.relation_id)}">`:''}<label>Search records<input name="query" type="search" maxlength="200" value="${escape(p.query||'')}" placeholder="Peptide, sequence or source reference"></label>${kind==='archive'?'<label>Membership<select name="scope"><option value="all">All entity records</option><option value="core">Core members</option><option value="noncore">Outside the core</option></select></label><label>Sequence field<select name="sequence"><option value="all">All records</option><option value="recorded">Non-missing</option></select></label>':page==='relations'?`<label>Exact peptide ID<input name="peptide_id" maxlength="100" value="${escape(p.peptide_id||'')}"></label>`:''}<button class="button" type="submit">Apply</button></form><section id="collection-results"><p class="loading-note">Loading records…</p></section>`);
   populate(box.querySelector('form'),p);await start();
@@ -130,6 +130,13 @@ async function peptidePage() {
   box.innerHTML=heading(peptide.core_member?'CORE ENTITY RECORD':'COMPLETE ARCHIVE RECORD',pid,escape(peptide.amp_name))+
     `<div class="detail-grid"><section><p>${articleLink(peptide.doi_resolved||peptide.doi,peptide.doi_resolved||peptide.doi)}</p><h2>Sequence</h2><div class="record-sequence">${value(peptide.sequence)} ${figure(peptide.sequence_digitized_from_figure)}</div><button class="button button-light" type="button" id="copy-sequence">Copy sequence</button>${fields(peptide,['complexity','sequence_length','complete_sequence','n_terminus','c_terminus','intrachain_bonds','disulfide_bond_count','sequence_notes'])}<details><summary>All identity and annotation fields</summary>${fields(peptide)}</details></section><section id="structure-view"><h2>Molecular description</h2>${identity.structure?fields(identity.structure):'<p>No compiled molecular description for this entity.</p>'}<p class="loading-note">Loading structure depiction…</p></section></div>`+
     `<section class="record-section"><h2>Measurements and evidence</h2><div class="unit-tabs"><a href="${escape(url('peptide',{id:pid,unit:'ug',view}))}" ${unit==='ug'?'aria-current="true"':''}>µg/mL</a><a href="${escape(url('peptide',{id:pid,unit:'uM',view}))}" ${unit==='uM'?'aria-current="true"':''}>µM</a></div><p class="table-note">The unit switch selects summarized concentrations. Original activity and safety records retain their reported units.</p>${!peptide['has_'+unit]?'<p class="notice">This entity has no core row in the selected unit dataset. Original source evidence remains available below.</p>':''}<div class="detail-tabs" aria-label="Record sections">${Object.entries(detailViews).map(([k,label])=>`<button type="button" data-detail="${k}" aria-pressed="${k===view}">${escape(label)}</button>`).join('')}</div><div id="detail-rows"></div></section>`;
+  const correctionMatch = /^(A4196|A4202)-P([1-9]|1[0-5])$/.exec(pid);
+  if (correctionMatch) {
+    const linkedId = (correctionMatch[1] === 'A4202' ? 'A4196-P' : 'A4202-P') + correctionMatch[2];
+    box.querySelector('.page-heading').insertAdjacentHTML('beforeend',
+      '<p>This record and ' + peptideLink(linkedId) + ' describe the same peptide. The linked analysis counts it once under A4196. <a href="' +
+      url('help') + '#correction-linkage">Correction details →</a></p>');
+  }
   box.querySelector('#copy-sequence').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(peptide.sequence||'');e.target.textContent='Sequence copied';}catch{status.textContent='Select the sequence text to copy it.';}});
   const renderInfo=await call('structure',{id:pid}),structure=box.querySelector('#structure-view');structure.querySelector('.loading-note').remove();
   if(renderInfo?.path)structure.insertAdjacentHTML('beforeend',`<img src="${escape(dataBase+renderInfo.path)}" alt="Two-dimensional structural depiction of ${escape(pid)}" loading="lazy"><p class="table-note">Depiction from curated structural annotations. The original literature-reported SMILES is shown separately below.</p>`);
@@ -147,6 +154,11 @@ async function peptidePage() {
     container.innerHTML=`<div class="section-heading"><h3>${escape(detailViews[kind])}</h3><span data-detail-total>${n(rows.length)} records</span></div>`;
     if(!rows.length)container.insertAdjacentHTML('beforeend','<p>No records in this section for the selected dataset.</p>');
     for(const row of items) {
+      if (kind === 'safety' && ['A4196__A4196-S7', 'A4202__A4202-S7'].includes(row.safety_id)) {
+        row.value_raw = '<1';
+        row.correction_note = 'Hemolysis at 1 mM. The superscript 34 in corrected Table 1 is a citation.';
+        container.insertAdjacentHTML('beforeend', '<p>Corrected Table 1, entry 11 reports &lt;1% hemolysis at 1 mM. Superscript 34 is a reference number.</p>');
+      }
       const title=row.measurement_id||row.safety_id||row.summary_id||row.observation_id||row.column_name||row.aggregation_id||row.evidence_id||row.source_id||row.doi||row.provenance_id||kind;
       const keys=priorityFields.filter(k=>k in row);
       container.insertAdjacentHTML('beforeend',`<article class="detail-card"><h3>${escape(title)} ${figure(row.digitized_from_figure)}</h3>${fields(row,keys.length?keys:Object.keys(row).slice(0,7))}<details><summary>All fields and source context</summary>${fields(row)}</details></article>`);
@@ -161,6 +173,11 @@ async function articlePage() {
   await start();const key=params().key;if(!key)throw new Error('Choose a source publication to open its records.');
   const r=await call('article',{key});if(!r)throw new Error('Source publication not found');
   const box=document.getElementById('dynamic-page');box.innerHTML=heading('SOURCE PUBLICATION',r.article.title&&r.article.title!=='NR'?r.article.title:r.article.article_key)+fields(r.article);
+  if (['10.1021/jm101066n', '10.1021/jm1006337'].includes(r.article.article_key)) {
+    const other = r.article.article_key === '10.1021/jm101066n' ? '10.1021/jm1006337' : '10.1021/jm101066n';
+    box.insertAdjacentHTML('beforeend', '<p>Linked reference ' + articleLink(other, other) +
+      '. The analytical tables count all 15 peptides once under the original article.</p>');
+  }
   if(r.article.basis!=='directory_literal' && /^10\.\d{4,9}\//.test(r.article.article_key))box.insertAdjacentHTML('beforeend',`<p><a href="https://doi.org/${escape(encodeURI(r.article.article_key))}">Open original publication ↗</a></p>`);
   box.insertAdjacentHTML('beforeend',`<details><summary>Source article records and reference aliases</summary>${r.records.map(a=>fields(a)).join('')}${r.aliases.map(a=>fields(a)).join('')}</details><section class="record-section"><h2>${n(r.items.length)} peptide entities</h2><div id="article-entities"></div></section>`);
   const render=number=>{const target=box.querySelector('#article-entities'),offset=(number-1)*30;target.innerHTML=table(['Peptide','Name','Sequence','Membership'],r.items.slice(offset,offset+30).map(p=>[peptideLink(p.peptide_id),value(p.name),`<span class="sequence-preview">${value(p.sequence)}</span>`,p.core_member?'Core':'Archive only']));target.append(pagination({total:r.items.length,limit:30,offset},render));};render(1);

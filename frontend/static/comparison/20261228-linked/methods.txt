@@ -1,0 +1,37 @@
+28 December 2026. Comparison of the 4 November collections with correction linkage applied to the TIGER release of 25 October 2026.
+
+Count A4202 (10.1021/jm101066n) under A4196 (10.1021/jm1006337). The 15 mapped records duplicate 30 MIC and eight fixed-dose safety reports. Retain the original article’s concentration conversions and its 15 additional activity reports. At 1 mM, entry 11 reports <1% hemolysis. Superscript 34 is a citation. Fixed-dose percentages are excluded from HC50.
+
+The 7,610 archived reference keys yield 7,609 after correction linkage. Resolving 33 citation alias pairs gives 7,576 publications. The linked collection contains 50,977 peptide records, including 40,971 with a sequence and 37,785 in the core.
+
+Count distinct native peptide entity–partner relations. Bacterial targets combine named-strain and species-only identities as separate resolution classes. Host toxicity combines mammalian cell systems (including tumor-derived cells) and erythrocyte sources. Structured assay records and named experimental annotations contribute; negative results are retained. Repeated endpoints, doses and conditions collapse within the same entity and partner.
+
+Each TIGER record in the correction is counted once under the original article. All other publication-specific IDs retain their own evidence. Repeated doses, endpoints and assay conditions for the same partner count once.
+
+The linked collection contains 220,160 bacterial-target relations and 31,446 host relations. The searchable October archive retains both DOI records. Its more restrictive core evidence index includes 142,265 strain activity relations and 4,530 host relations.
+
+Case-insensitive exact matching of sequences with at least two standard amino-acid letters; missing-value markers excluded; no upper length cutoff. Whitespace is removed. Chemical variants with the same letter string collapse at this comparison level.
+
+Correction linkage preserves the distinct sequence sets and all 45 intersections.
+
+Entries with both activity and host response under each resource’s own criteria total 19,948 in TIGER, 13,348 in DBAASP, 3,855 in DRAMP and 6,878 in dbAMP.
+
+The 3,023 linked quantitative records contribute 19,888 strain–peptide–host combinations. Shared units retain 2,589 records and 16,369 combinations. Exact positive values on both sides retain 1,775 records and 10,801 combinations.
+
+The retained 4 November quantitative pairing audit selects MIC and explicit HC50/IC50/CC50 observations, shared native units and common resolved targets/hosts within one source reference. Sequence–strain–host coverage keys describe that parsed subset only.
+
+Citation matching uses DOI, PMID and verified bibliographic metadata. The TIGER correction and its original article share one analytical reference key. Both identifiers remain searchable in the archive.
+
+Articles are journal-article citation identities, including reviews, letters and conference papers published in journals; separately identified book/proceedings chapters are excluded.
+
+Published article and preprint versions remain separate identities; patents are counted by publication identifiers, not families.
+
+Database submissions count normalized submission citations, not submitted sequence accessions.
+
+Eight DRAMP citations have conflicting article-title/identifier and database-submission fields; these remain unresolved.
+
+Unresolved citation identity flags from the prior audit remain valid; this partition is not an independent verification of every publication identity.
+
+DRAMP registry IDs are displayed separately and do not contribute to its 4538 reference identities.
+
+The earlier sequence-level numerical-evidence ranking is retained as a historical analysis under review after parser coverage gaps were identified. It is not used for the current partner-relation comparison.

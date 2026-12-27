@@ -3,12 +3,12 @@ import json
 from pathlib import Path
 
 root=Path(__file__).resolve().parents[1]
-data=root/'frontend/static/comparison/20261117-relations'
+data=root/'frontend/static/comparison/20261228-linked'
 j=json.loads((data/'comparison.json').read_text())
 assert j['status']=='COMPLETE'
 assert j['snapshot_date']=='2026-11-04'
-assert j['audit_revision_date']=='2026-11-17'
-assert j['version']=='TIGER-COMPARISON-20261117-RELATIONS'
+assert j['audit_revision_date']=='2026-12-28'
+assert j['version']=='TIGER-COMPARISON-20261228-LINKED'
 collection_sizes={r['label']:r['sequences'] for r in j['collections']}
 for scope,s in j['scopes'].items():
  assert s['shared']+s['unmatched']==s['total']
@@ -25,6 +25,9 @@ for scope,s in j['scopes'].items():
 assert sum(r['links'] for r in j['species_host_links'])==j['tiger_stages'][1]['links']==19888
 assert len({(r['species'],r['host']) for r in j['species_host_links']})==len(j['species_host_links'])
 stages=j['tiger_stages'];assert all(a['entities']>=b['entities'] for a,b in zip(stages,stages[1:]))
+assert j['evidence'][0]['count']==19948
+assert [r['entities'] for r in stages]==[19948,3023,2589,1775]
+assert [r['links'] for r in stages]==[None,19888,16369,10801]
 assert j['measurement_audit']['downloaded_entries']==14221
 for key in ['common_scope_native_unit_pairs','common_scope_paired_native_entries','common_scope_exact_pairs','common_scope_exact_paired_native_entries']:assert j['measurement_audit'][key]>0
 assert j['measurement_audit']['common_scope_exact_pairs']<=j['measurement_audit']['common_scope_native_unit_pairs']
@@ -35,17 +38,17 @@ sources={r['database']:r for r in j['source_records']}
 assert len(sources)==len(j['source_records'])==5
 for row in j['collections']:
  assert row['records']==sources[row['label']]['native_entries']
-assert sources['TIGER complete archive']['activity_count']==346095
-assert sources['TIGER complete archive']['toxicity_count']==36218
-assert sources['TIGER core subset']['activity_count']==313005
-assert sources['TIGER core subset']['toxicity_count']==32250
+assert sources['TIGER linked collection']['activity_count']==346065
+assert sources['TIGER linked collection']['toxicity_count']==36210
+assert sources['TIGER linked core']['activity_count']==312975
+assert sources['TIGER linked core']['toxicity_count']==32242
 assert sources['DBAASP v4']['activity_count']==197338
 assert sources['DBAASP v4']['toxicity_count']==23692
 assert sources['DRAMP 5.0']['activity_unit'].startswith('entries')
 assert sources['dbAMP 3.0']['toxicity_unit'].startswith('entries')
 relations=j['native_relations']['rows']
 assert len(relations)==4
-expected={'TIGER':(50992,220190,31454),'DRAMP':(32296,16144,9671),'DBAASP':(25542,134282,28400),'dbAMP':(35600,70106,4143)}
+expected={'TIGER':(50977,220160,31446),'DRAMP':(32296,16144,9671),'DBAASP':(25542,134282,28400),'dbAMP':(35600,70106,4143)}
 for row in relations:
  assert (row['native_entries'],row['peptide_bacterial_target_relations'],row['peptide_host_toxicity_relations'])==expected[row['key']]
  assert row['named_strain_relations']+row['species_only_relations']==row['peptide_bacterial_target_relations']
@@ -58,10 +61,10 @@ for row in refs['rows']:
  if row['database']!='TIGER AMP Database':
   assert row['source_identities']==row['matched']+row['unmatched']+row['needs_review']
   assert row['unmatched_articles_preprints']<=row['unmatched']
- else:assert row['source_identities']==7610 and row['matched'] is None
+ else:assert row['source_identities']==7609 and row['matched'] is None
 assert refs['unmatched_unique_articles_preprints']==4859 and refs['unmatched_unique_patents']==541
 assert next(r for r in refs['rows'] if r['database']=='DRAMP 5.0')['separate_registry_ids']==109
-assert collection_sizes=={'TIGER complete archive':21873,'TIGER core subset':15788,'DRAMP 5.0':25274,'DBAASP v4':17317,'dbAMP 3.0':32871}
+assert collection_sizes=={'TIGER linked collection':21873,'TIGER linked core':15788,'DRAMP 5.0':25274,'DBAASP v4':17317,'dbAMP 3.0':32871}
 assert j['scopes']['core']['unmatched']==5075
 assert j['source_quality']['source_safety_rows_with_operator_in_unit']==258
 import csv

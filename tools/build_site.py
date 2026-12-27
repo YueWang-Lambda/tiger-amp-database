@@ -7,6 +7,7 @@ from jinja2 import Environment,FileSystemLoader,select_autoescape
 from markupsafe import Markup,escape
 from bs4 import BeautifulSoup
 from common import PROJECT,digest
+from analytical import analytical_tables
 
 def build(base,output=None):
     assert base.startswith('/') and base.endswith('/') and '..' not in base
@@ -20,6 +21,7 @@ def build(base,output=None):
     if data_parent.exists():assert {p.name for p in data_parent.iterdir() if p.is_dir()}<={release},'Use a clean output directory for another release'
     ui_hasher=hashlib.sha256()
     ui_hasher.update(Path(__file__).read_bytes())
+    ui_hasher.update(Path(__file__).with_name('analytical.py').read_bytes())
     for file in sorted(p for p in front.rglob('*') if p.is_file() and p.suffix!='.tgz'):
         ui_hasher.update(file.relative_to(front).as_posix().encode()+b'\0');ui_hasher.update(file.read_bytes())
     ui_revision=ui_hasher.hexdigest()[:16];app_path='app/'+ui_revision
@@ -50,6 +52,7 @@ def build(base,output=None):
     env.filters['sequence_marks']=lambda x:Markup(re.sub(r'([XJ])',r'<mark title="Ambiguous residue">\1</mark>',str(escape(x))))
     env.globals.update(query_url=lambda **kw:'/search?'+urlencode({k:v for k,v in kw.items() if v not in (None,'')}),article_url=lambda doi:'/article/'+quote(doi,safe=''),parameter_url=lambda path,params,**kw:path+'?'+urlencode({k:v for k,v in {**params,**kw}.items() if v not in (None,'',[])},doseq=True))
     context=json.loads((front/'presentation.json').read_text())
+    context['analytical_tables']=analytical_tables(data,out,manifest)
     env.globals.update({k:v for k,v in context.items() if k.startswith('brand_')})
     def route(url):
         if not url.startswith('/') or url.startswith('//'):return url

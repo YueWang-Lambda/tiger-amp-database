@@ -30,7 +30,9 @@ Antimicrobial peptide discovery requires both activity against microorganisms an
 
 ## Current collection
 
-**Source-data release: 25 October 2026. Public-data package: 3 November 2026. Comparison audit revision: 17 November 2026; sequence and pairing snapshot: 4 November 2026.**
+**Source-data release: 25 October 2026. Public-data package: 3 November 2026. Comparison audit revision: 28 December 2026; sequence and pairing snapshot: 4 November 2026.**
+
+**Correction-linked analysis, 28 December 2026.** Counting the 15 peptides in the correction once under the original article gives 50,977 records, 7,609 reference keys and 7,576 distinct publications. Of these records, 19,948 have both activity and safety evidence. The [analytical tables and ID map](https://yuewang-lambda.github.io/tiger-amp-database/download/#linked-tables) accompany the archived search and October tables, which retain both identifiers.
 
 | Collection or evidence layer | Count |
 | --- | ---: |
@@ -38,8 +40,8 @@ Antimicrobial peptide discovery requires both activity against microorganisms an
 | Entities with a recorded sequence | 40,986 |
 | Core entities across the two unit datasets | 37,800 |
 | Source references: 7,607 articles, 1 preprint, 2 chapters | 7,610 |
-| Complete-archive peptide–bacterial target relations | 220,190 |
-| Complete-archive peptide–host toxicity relations | 31,454 |
+| Correction-linked peptide–bacterial target relations | 220,160 |
+| Correction-linked peptide–host toxicity relations | 31,446 |
 | Original measurement rows linked to archive entities | 346,095 |
 | Original safety rows linked to archive entities | 36,218 |
 | Core peptide–strain activity relationships | 142,265 |
@@ -108,6 +110,6 @@ For local builds, deployment, updates and recovery, see the [maintenance guide](
 
 ### Partner coverage across AMP databases
 
-The 17 November audit counts each native entity once per bacterial target or mammalian host, combining named-strain and species-only bacterial records. TIGER has **220,190 bacterial-target relations** and **31,454 host-toxicity relations** across the complete archive. Repeated doses and conditions collapse within each entity–partner relation. [Compare the four databases](https://yuewang-lambda.github.io/tiger-amp-database/statistics/#native-partner-coverage).
+The 28 December audit counts each native entity once per bacterial target or mammalian host, combining named-strain and species-only bacterial records. TIGER has **220,160 bacterial-target relations** and **31,446 host-toxicity relations** after correction linkage. Repeated doses and conditions collapse within each entity–partner relation. [Compare the four databases](https://yuewang-lambda.github.io/tiger-amp-database/statistics/#native-partner-coverage).
 
 Exact sequence comparison uses standard amino-acid letters, length ≥2, missing-marker exclusion and no upper cutoff. It identifies **21,873** distinct archive sequences and **15,788** core sequences; **5,075 core sequences** are unmatched to the three comparator collections combined. The earlier numerical-evidence ranking is preserved as a historical analysis under review after parser coverage gaps were identified.

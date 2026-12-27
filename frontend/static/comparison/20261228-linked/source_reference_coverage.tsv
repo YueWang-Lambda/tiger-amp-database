@@ -1,0 +1,5 @@
+database	source_identities	matched	unmatched	needs_review	composition	separate_registry_ids	unmatched_articles_preprints	article	preprint	patent	chapter	database_submission	thesis	unpublished	unresolved
+TIGER AMP Database	7609				7,606 journal article keys, 1 preprint, 2 chapters	0		7606	1	0	2	0	0	0	0
+DRAMP 5.0	4538	1028	3156	354	3,838 articles; 527 patents; 1 chapter; 150 database submissions; 4 theses; 10 unpublished; 8 unresolved citations	109	2628	3838	0	527	1	150	4	10	8
+DBAASP v4	4972	3130	1720	122	4,932 articles; 20 preprints; 17 patents; 3 chapters	0	1702	4932	20	17	3	0	0	0	0
+dbAMP 3.0	5228	1896	3316	16	5,226 articles; 2 chapters	0	3315	5226	0	0	2	0	0	0	0

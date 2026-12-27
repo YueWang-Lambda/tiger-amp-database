@@ -1,6 +1,6 @@
 <section class="stats-grid archive-stats" aria-label="Complete entity archive" id="coverage">
-  <a href="/archive" data-count="entities"><span class="stat-number">{{ collection.entities|number }}</span><h2>Peptide entity records</h2><p>The complete current archive, counted by literature-specific entity ID.</p></a>
+  <a href="/archive" data-count="entities"><span class="stat-number">{{ collection.entities|number }}</span><h2>Peptide entity records</h2><p>Archived IDs, including the 15 records from the correction notice.</p></a>
   <a href="/archive?sequence=recorded" data-count="sequences"><span class="stat-number">{{ collection.sequence_present|number }}</span><h2>With a recorded sequence</h2><p>Non-missing sequence fields, including modified or unresolved residues.</p></a>
-  <a href="/publications" data-count="publications"><span class="stat-number">{{ collection.publications|number }}</span><h2>Source references</h2><p>7,607 articles, 1 preprint and 2 book/proceedings chapters.</p></a>
+  <a href="/publications" data-count="publications"><span class="stat-number">{{ collection.publications|number }}</span><h2>Archived reference keys</h2><p>7,607 articles, 1 preprint and 2 book/proceedings chapters.</p></a>
 </section>
-<p class="archive-count-note">Each literature-specific entity has its own record, with source sequence annotations and experimental context. <a href="/help#collection-scope">Collection definitions →</a></p>
+<p class="archive-count-note">Archive searches retain both DOIs. <a href="/help#correction-linkage">Correction linkage</a> gives 50,977 analytical records from 7,576 publications. <a href="/help#collection-scope">Collection definitions →</a></p>

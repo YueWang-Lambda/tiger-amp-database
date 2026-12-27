@@ -1,0 +1,5 @@
+database	count	unit
+TIGER	19948	entities with measurement and safety source records
+DRAMP 5.0	3855	entries with activity and toxicity annotations
+DBAASP v4	13348	entries in the microbial-activity plus toxicity filter
+dbAMP 3.0	6878	entries sharing microbial and host-related category tags
